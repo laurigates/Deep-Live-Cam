@@ -1,3 +1,9 @@
+---
+paths:
+  - "tests/**"
+  - "pyproject.toml"
+---
+
 # Testing Requirements
 
 ## Test Framework

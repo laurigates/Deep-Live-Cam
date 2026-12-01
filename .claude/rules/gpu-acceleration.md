@@ -1,3 +1,11 @@
+---
+paths:
+  - "modules/**/*.py"
+  - "tests/**/*.py"
+  - "scripts/**/*.py"
+  - "pyproject.toml"
+---
+
 # GPU Acceleration Patterns
 
 Derived from git history: multiple optimization commits across CUDA, CoreML, MPS, TensorRT

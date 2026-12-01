@@ -1,3 +1,16 @@
+---
+paths:
+  - "modules/**/*.py"
+  - "tests/**/*.py"
+  - "scripts/**/*.py"
+  - "run.py"
+  - "pyproject.toml"
+  - "requirements.txt"
+  - "justfile"
+  - "mise.toml"
+  - ".github/workflows/**"
+---
+
 # Cross-Platform Development Patterns
 
 Derived from platform-specific fix commits: Apple Silicon regressions, Windows-only

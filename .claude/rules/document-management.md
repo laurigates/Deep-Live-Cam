@@ -1,3 +1,8 @@
+---
+paths:
+  - "docs/**"
+---
+
 # Document Management
 
 ## Document Organization

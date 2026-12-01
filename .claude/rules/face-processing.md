@@ -1,3 +1,9 @@
+---
+paths:
+  - "modules/**/*.py"
+  - "tests/**/*.py"
+---
+
 # Face Processing Patterns
 
 Derived from recurring fix commits: None embeddings crash (PR #980), source_target_map typo
