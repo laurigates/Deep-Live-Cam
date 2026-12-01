@@ -15,12 +15,8 @@ Follow RED → GREEN → REFACTOR workflow:
 
 ## Commit Conventions
 
-Use conventional commits for clear history and release automation:
-
-- `feat:` — New features (minor version bump)
-- `fix:` — Bug fixes (patch version bump)
-- `feat!:` or `BREAKING CHANGE:` — Breaking changes (major version bump)
-- `chore:`, `docs:`, `style:`, `refactor:` — No version bump
+- Use conventional commits (`type(scope): subject`; `feat!:` or `BREAKING CHANGE:` for
+  breaking changes); the `conventional-pre-commit` commit-msg hook rejects other formats
 - All commits should be atomic and pass tests
 
 ## Code Quality
