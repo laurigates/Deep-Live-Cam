@@ -89,7 +89,7 @@ Processing uses `ThreadPoolExecutor` for parallel frame processing with configur
 | File | Purpose |
 |------|---------|
 | `pyproject.toml` | Dependencies, build config, uv index/sources |
-| `.python-version` | Pins Python 3.10 for uv/mise |
+| `.python-version` | Pins Python 3.13 for uv/mise |
 | `mise.toml` | Python version + auto-venv creation |
 | `justfile` | Task runner recipes (setup, run, clean) |
 | `uv.lock` | Locked dependency versions |
