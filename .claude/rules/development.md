@@ -10,15 +10,8 @@ Follow RED → GREEN → REFACTOR workflow:
 
 ## Package Management
 
-- Use `uv` for all dependency and environment management
-- `uv sync` — Install dependencies from pyproject.toml
-- `uv run` — Run scripts with proper environment
-- Modify `pyproject.toml`, never edit `requirements.txt` or `uv.lock` manually
-
-## Python Version
-
-- Python 3.13 only (pinned via `.python-version` and `pyproject.toml requires-python = "==3.13.*"`)
-- Managed by `mise` for consistent Tcl/Tk support
+- Change dependencies in `pyproject.toml` through `uv`; never edit `requirements.txt` or
+  `uv.lock` by hand
 
 ## Commit Conventions
 
@@ -29,31 +22,6 @@ Use conventional commits for clear history and release automation:
 - `feat!:` or `BREAKING CHANGE:` — Breaking changes (major version bump)
 - `chore:`, `docs:`, `style:`, `refactor:` — No version bump
 - All commits should be atomic and pass tests
-
-## Task Runner
-
-- Use `just` for project tasks — run `just --list` to see recipes
-- Key recipes: `just setup`, `just start`, `just start-cpu`, `just clean`
-- Recipes handle Tcl/Tk environment setup for GUI
-
-## Running the Application
-
-### With just (recommended)
-```bash
-just start            # Platform-default GPU
-just start-cpu        # CPU only
-just start-with rocm  # Specific provider
-```
-
-### With uv directly
-```bash
-uv run run.py --execution-provider coreml
-```
-
-### Headless mode (no Tcl/Tk needed)
-```bash
-uv run run.py -s source.jpg -t target.mp4 -o output.mp4
-```
 
 ## Code Quality
 
