@@ -122,7 +122,7 @@ start-lldb:
 crash-report:
     #!/usr/bin/env python3
     import glob, json, os, sys
-    reports = sorted(glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/python3.10-*.ips")), reverse=True)
+    reports = sorted(glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/python3*-*.ips")), reverse=True)
     if not reports:
         print("No crash reports found"); sys.exit(1)
     report = reports[0]

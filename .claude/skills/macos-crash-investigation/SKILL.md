@@ -11,14 +11,13 @@ justfile `debug` recipes in this order, stopping when one names the cause.
 ## Execution
 
 1. `just start-faulthandler` runs the app with `PYTHONFAULTHANDLER=1`, which prints
-   the Python-level stack at SIGSEGV/SIGFPE before the interpreter dies. Start here
-   for any exit 139 or 133 crash.
+   the Python-level stack at SIGSEGV/SIGFPE/SIGABRT/SIGBUS/SIGILL before the
+   interpreter dies. Start here for an exit 139 crash. It does not handle SIGTRAP,
+   so for exit 133 go straight to step 2.
 2. `just crash-report` parses the most recent `.ips` report in
    `~/Library/Logs/DiagnosticReports/` and prints the exception type, signal, and
    the crashing thread's native backtrace. Use it when the Python-level stack is
-   empty. The recipe globs `python3.10-*.ips`, so under the pinned Python 3.13 it
-   reports "No crash reports found"; take the report path from step 3 and read it
-   directly until the glob is fixed.
+   empty.
 3. `just crash-list` lists recent `python3*` crash reports so you can pick one.
 4. `just start-lldb` launches the app under lldb; type `run`, then `bt` / `frame`
    after the crash.
