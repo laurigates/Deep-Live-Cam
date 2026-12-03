@@ -10,50 +10,14 @@ Follow RED → GREEN → REFACTOR workflow:
 
 ## Package Management
 
-- Use `uv` for all dependency and environment management
-- `uv sync` — Install dependencies from pyproject.toml
-- `uv run` — Run scripts with proper environment
-- Modify `pyproject.toml`, never edit `requirements.txt` or `uv.lock` manually
-
-## Python Version
-
-- Python 3.13 only (pinned via `.python-version` and `pyproject.toml requires-python = "==3.13.*"`)
-- Managed by `mise` for consistent Tcl/Tk support
+- Change dependencies in `pyproject.toml` through `uv`; never edit `requirements.txt` or
+  `uv.lock` by hand
 
 ## Commit Conventions
 
-Use conventional commits for clear history and release automation:
-
-- `feat:` — New features (minor version bump)
-- `fix:` — Bug fixes (patch version bump)
-- `feat!:` or `BREAKING CHANGE:` — Breaking changes (major version bump)
-- `chore:`, `docs:`, `style:`, `refactor:` — No version bump
+- Use conventional commits (`type(scope): subject`; `feat!:` or `BREAKING CHANGE:` for
+  breaking changes); the `conventional-pre-commit` commit-msg hook rejects other formats
 - All commits should be atomic and pass tests
-
-## Task Runner
-
-- Use `just` for project tasks — run `just --list` to see recipes
-- Key recipes: `just setup`, `just start`, `just start-cpu`, `just clean`
-- Recipes handle Tcl/Tk environment setup for GUI
-
-## Running the Application
-
-### With just (recommended)
-```bash
-just start            # Platform-default GPU
-just start-cpu        # CPU only
-just start-with rocm  # Specific provider
-```
-
-### With uv directly
-```bash
-uv run run.py --execution-provider coreml
-```
-
-### Headless mode (no Tcl/Tk needed)
-```bash
-uv run run.py -s source.jpg -t target.mp4 -o output.mp4
-```
 
 ## Code Quality
 
@@ -78,34 +42,7 @@ uv run run.py -s source.jpg -t target.mp4 -o output.mp4
 - If diagnosis is corrected, fully re-investigate rather than patching
 - Use systematic debugging approaches
 
-### Crash Investigation (macOS)
-
-Use the justfile debug recipes in order:
-
-1. `just start-faulthandler` — `PYTHONFAULTHANDLER=1`; prints Python-level stack at SIGSEGV/SIGFPE
-   before the interpreter dies. Best first step for any exit 139 or 133 crash.
-2. `just crash-report` — parses the most recent `.ips` crash report from
-   `~/Library/Logs/DiagnosticReports/python3.10-*.ips` and prints exception type, signal,
-   and the crashing thread's native backtrace. Essential when Python-level stack is empty.
-3. `just crash-list` — lists recent crash reports to pick a specific one.
-4. `just start-lldb` — launches under lldb for interactive `bt`/`frame` inspection.
-5. `just start-dyld-trace` — shows last shared library loaded before crash (useful for
-   import-time segfaults in C extensions).
-
-## Module Decoupling
-
-- **No top-level UI imports in core.py** — `import modules.ui as ui` at module level forces
-  the entire Tkinter stack to load even in headless mode.  Use lazy imports inside the
-  conditional branches that actually need UI (e.g., `if not headless:` blocks).
-- **StatusBus for cross-module events** — `modules/status_bus.py` owns the `BUS` singleton;
-  `core.update_status()` publishes to it; GUI mode subscribes `ui.update_status` to `BUS`
-  during startup.  Non-UI modules must not import `modules.ui` at module level.
-- **FaceMapStore** (`modules/face_map_store.STORE`) owns all face map state.
-  Do not add new mutable state to `modules/globals.py`.
-- **Live config refresh** — `ProcessingConfig` is rebuilt every frame inside the webcam
-  processing loop via `build_config_from_globals()`.  Do not cache or freeze the config
-  outside the loop — UI toggle changes must propagate immediately.  See
-  `.claude/rules/face-processing.md` § "Live Config Refresh" for details.
+For a native crash on macOS (exit 139/133), use the `macos-crash-investigation` skill.
 
 ## Security
 

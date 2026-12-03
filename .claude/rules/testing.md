@@ -1,3 +1,9 @@
+---
+paths:
+  - "tests/**"
+  - "pyproject.toml"
+---
+
 # Testing Requirements
 
 ## Test Framework
@@ -98,6 +104,5 @@ and should return a `MagicMock` session object.
 
 ## Continuous Testing
 
-- Run `pytest --watch` during development for instant feedback
 - Use `just` recipes that incorporate testing
 - Catch regressions before they reach main branch

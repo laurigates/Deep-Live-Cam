@@ -1,3 +1,11 @@
+---
+paths:
+  - "modules/**/*.py"
+  - "tests/**/*.py"
+  - "scripts/**/*.py"
+  - "pyproject.toml"
+---
+
 # GPU Acceleration Patterns
 
 Derived from git history: multiple optimization commits across CUDA, CoreML, MPS, TensorRT
@@ -39,10 +47,8 @@ Apply optimizations incrementally, per component:
 2. Optimize one component per PR; measure FPS before and after
 3. Accepted benchmarking protocol: average FPS over 300 frames, report peak VRAM
 4. GPU-accelerated OpenCV (`cv2.cuda`) is available for image ops on NVIDIA/CUDA — prefer it
-   over CPU NumPy when the CUDA provider is active. On macOS ARM, `cv2.cuda.GpuMat` exists as
-   a stub but processing functions (`createGaussianFilter`, `resize`, `cvtColor`) are absent;
-   do not use `cv2.cuda` ops there, and suppress the resulting import-time warning with an
-   `_ON_MACOS_ARM` guard (CoreML handles GPU inference instead)
+   over CPU NumPy when the CUDA provider is active. Never on macOS ARM: see
+   `cross-platform.md` § OpenCV CUDA on macOS ARM
 
 ## CoreML Provider Options
 
@@ -63,8 +69,8 @@ further indication that GPU inference is not running.
 
 - Reduce `det_size` to `(160, 160)` on Apple Silicon in live mode for ~4x fewer detection FLOPs;
   restore `(320, 320)` for image/video processing where accuracy matters more than latency
-- To change `det_size` at runtime, **recreate the `FaceAnalysis` instance** — `prepare()` is
-  silently ignored after the first call (InsightFace singleton behavior)
+- Switching `det_size` means recreating `FaceAnalysis`: see `face-processing.md`
+  § InsightFace Singleton Behavior
 - Cache detection results with time-based invalidation (≈0.033 s = 30 FPS interval)
 - Use `DETECTION_INTERVAL` constant — do not inline magic numbers for frame-skip logic
 

@@ -1,3 +1,9 @@
+---
+paths:
+  - "modules/**/*.py"
+  - "tests/**/*.py"
+---
+
 # Face Processing Patterns
 
 Derived from recurring fix commits: None embeddings crash (PR #980), source_target_map typo
@@ -114,6 +120,14 @@ injection — fall back to `modules.globals.execution_providers` when omitted:
 | `get_face_enhancer()` | `providers: list \| None` |
 
 Never set `modules.globals.execution_providers` in tests — pass providers explicitly.
+
+## Module Decoupling
+
+- **No top-level UI imports in core.py** — `import modules.ui as ui` at module level forces
+  the entire Tkinter stack to load even in headless mode.  Use lazy imports inside the
+  conditional branches that actually need UI (e.g., `if not headless:` blocks).
+- Do not add new mutable state to `modules/globals.py`; give it an owner the way
+  `FaceMapStore` owns face map state.
 
 ## Status Updates
 
